@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registered Players</title>
+  <link rel="stylesheet" href="league-style.css" />
+</head>
+<body>
+  <div class="form-container">
+    <h2>📋 All Registered Players</h2>
+    <table id="registrantsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Phone</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script type="module">
+    import { createClient } from './supabase.js';
+    const supabase = createClient(
+      'https://ytyrjbjsxwmgfjjeirkb.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzd...Z0'
+    );
+
+    async function loadRegistrants() {
+      const { data, error } = await supabase.from('players').select('*').order('created_at', { ascending: false });
+      const tbody = document.querySelector('#registrantsTable tbody');
+      if (error) {
+        alert("❌ Failed to load registrants");
+        return;
+      }
+      data.forEach(user => {
+        const row = `<tr>
+          <td>${user.name}</td>
+          <td>${user.username}</td>
+          <td>${user.phone}</td>
+          <td>${user.category}</td>
+        </tr>`;
+        tbody.insertAdjacentHTML("beforeend", row);
+      });
+    }
+
+    loadRegistrants();
+  </script>
+</body>
+</html>

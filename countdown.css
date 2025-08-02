@@ -1,0 +1,119 @@
+/* Background Animation */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+}
+
+.stars, .twinkling {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+.stars {
+  background: url('https://raw.githubusercontent.com/Vestride/Animation-Backgrounds/master/starfield/stars.png') repeat;
+  z-index: 0;
+}
+
+.twinkling {
+  background: url('https://raw.githubusercontent.com/Vestride/Animation-Backgrounds/master/starfield/twinkling.png') repeat;
+  animation: moveTwinkling 200s linear infinite;
+  z-index: 1;
+}
+
+@keyframes moveTwinkling {
+  0% { background-position: 0 0; }
+  100% { background-position: -10000px 5000px; }
+}
+
+/* Main Content Styling */
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 20px;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 20px;
+  animation: fadeIn 3s ease-in-out;
+}
+
+h1 {
+  font-size: 2.2em;
+  margin: 0 0 10px;
+  animation: scaleGlow 2s infinite alternate;
+}
+
+.subtext {
+  font-size: 1em;
+  margin-bottom: 30px;
+  opacity: 0.8;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.time {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px 20px;
+  font-size: 1.5em;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  animation: pulse 1.5s infinite;
+}
+
+.time span {
+  display: block;
+  font-size: 0.7em;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleGlow {
+  from { transform: scale(1); text-shadow: 0 0 5px #0ff; }
+  to { transform: scale(1.05); text-shadow: 0 0 20px #0ff; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 10px #00f2ff; }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px #00f2ff; }
+  100% { transform: scale(1); box-shadow: 0 0 10px #00f2ff; }
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+  .countdown {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  .logo {
+    width: 80px;
+  }
+}

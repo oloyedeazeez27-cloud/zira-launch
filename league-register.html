@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zira League Registration</title>
+  <link rel="stylesheet" href="league-style.css" />
+  <script>
+    const now = new Date().getTime();
+    const launchTime = new Date("2025-10-04T00:00:00Z").getTime();
+    if (now < launchTime) {
+      alert("⚠️ Registration is not open yet. Redirecting to countdown...");
+      window.location.href = "countdown.html";
+    }
+  </script>
+</head>
+<body>
+  <div class="form-container">
+    <h2>📝 Join Zira League</h2>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <select id="category" required>
+        <option value="">Choose Category</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Pro">Pro</option>
+        <option value="Legend">Legend</option>
+      </select>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script type="module">
+    import { createClient } from './supabase.js';
+    const supabaseUrl = 'https://ytyrjbjsxwmgfjjeirkb.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzd...Z0';
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    const form = document.getElementById('registerForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const username = document.getElementById('username').value;
+      const phone = document.getElementById('phone').value;
+      const category = document.getElementById('category').value;
+
+      const { error } = await supabase.from('players').insert([{ name, username, phone, category }]);
+      if (error) {
+        alert("❌ Registration failed.");
+      } else {
+        window.location.href = "success.html";
+      }
+    });
+  </script>
+</body>
+</html>

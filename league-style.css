@@ -1,0 +1,55 @@
+body {
+  background-color: #000;
+  color: #0f0;
+  font-family: 'Courier New', Courier, monospace;
+  text-align: center;
+  padding: 20px;
+}
+
+h1, h2 {
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #0f0;
+}
+
+.countdown-container, .form-container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+  border: 2px solid #0f0;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #0f0;
+}
+
+input, select, button {
+  display: block;
+  width: 90%;
+  padding: 10px;
+  margin: 10px auto;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+}
+
+button {
+  background-color: #0f0;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid #0f0;
+  padding: 8px;
+  text-align: left;
+}
+
+.language {
+  margin-top: 20px;
+  color: #0f0;
+}

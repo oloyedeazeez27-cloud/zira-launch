@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ZIRA Countdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="countdown.css">
+  <link rel="icon" href="logo.png">
+</head>
+<body>
+  <!-- Starry Background -->
+  <div class="stars"></div>
+  <div class="twinkling"></div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Logo -->
+    <img src="logo.png" alt="ZIRA Logo" class="logo">
+
+    <!-- Countdown Heading -->
+    <h1 class="fade-in">🌟 ZIRA is Coming</h1>
+    <p class="subtext glow">Launching October 4 — Get Ready</p>
+
+    <!-- Countdown -->
+    <div id="countdown" class="countdown glow"></div>
+  </div>
+
+  <!-- Voice Welcome -->
+  <audio id="ziraVoice" autoplay>
+    <source src="zira-welcome.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Countdown Script -->
+  <script>
+    // Play voice once
+    window.addEventListener("load", () => {
+      const audio = document.getElementById("ziraVoice");
+      audio.play().catch(() => {
+        // Autoplay might be blocked on some browsers
+      });
+    });
+
+    // Countdown
+    const targetDate = new Date("2025-10-04T00:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        countdown.innerHTML = "<span class='glow'>🎉 We Are Live!</span>";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = `
+        <div class="time">${days}<span>Days</span></div>
+        <div class="time">${hours}<span>Hours</span></div>
+        <div class="time">${minutes}<span>Mins</span></div>
+        <div class="time">${seconds}<span>Secs</span></div>
+      `;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
